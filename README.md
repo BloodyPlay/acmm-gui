@@ -1,50 +1,65 @@
 # acmm-gui
 
-Графический интерфейс для [acmm](https://github.com/philippkosarev/acmm), менеджера модов Assetto Corsa.
+A graphical front-end for [acmm](https://github.com/philippkosarev/acmm), the cross-platform Assetto Corsa mod manager, with a built-in 3D viewer for `.kn5` models.
 
-![Главное окно](docs/main-window.png)
+![Main window](docs/main-window.png)
 
-![Просмотр KN5](docs/kn5-viewer.png)
+![KN5 viewer](docs/kn5-viewer.png)
 
-## Установка
+## Installation
 
-Нужен Python 3.14 или новее: этого требует сама библиотека acmm.
+Requires Python 3.14 or newer, because acmm does.
 
+Windows:
 ```powershell
 py -3.14 -m pip install -r requirements.txt
 py -3.14 acmm_gui.py
 ```
 
-Файлы `acmm_gui.py` и `kn5_viewer.py` должны лежать в одной папке.
+Linux / macOS:
+```sh
+python3 -m pip install -r requirements.txt
+python3 acmm_gui.py
+```
 
-При первом запуске приложение само ищет игру через Steam. Если найти её не удалось, оно попросит указать папку, где лежит `AssettoCorsa.exe`. Выбранный путь сохраняется.
+Keep `acmm_gui.py` and `kn5_viewer.py` in the same folder.
 
-## Возможности
+On first launch the app finds the game through Steam. If that fails, it asks for the folder that contains `AssettoCorsa.exe`, and remembers your choice.
 
-- **Список контента** по разделам: машины, трассы, погода, Python-приложения, Lua-приложения и PP-фильтры. Ливреи показываются внутри своих машин, а конфигурации — внутри своих трасс.
-- **Фильтры** «Моды / Kunos / DLC» и поиск по имени. По умолчанию видны только моды, включая ливреи-моды на стандартных машинах.
-- **Карточка выбранного элемента**: превью, данные из `ui_car.json` / `ui_track.json` (марка, класс, мощность, длина трассы и так далее), описание, путь и размер.
-- **Размеры** считаются в фоне и не тормозят интерфейс.
-- **Установка** из архивов .zip / .7z / .rar или из распакованных папок. Файлы можно просто перетащить в окно. Перед установкой показывается список найденного; можно снять галочки, а уже установленные моды помечены.
-- **Удаление** с подтверждением. Если среди удаляемого есть контент Kunos или DLC, приложение отдельно предупредит.
-- **Расширения**: состояние CSP, Pure и Sol, их версии и удаление. CSP можно скачать и установить нужной версии прямо из программы.
-- Двойной клик или «Show in folder» открывает папку мода.
-- **3D-просмотр KN5.** Кнопка «Open 3D model» в карточке, пункт «3D view» в тулбаре и контекстном меню (Ctrl+3). Работает для машин, ливрей, трасс и конфигураций трасс. Любой .kn5 можно открыть через «Open KN5…» или просто перетащить в окно.
-  - Для машин есть выбор скина: текстуры из папки скина подменяют текстуры модели, как в игре. Также можно выбрать файл модели (основной или LOD).
-  - Для трасс подгружаются все файлы из `models_<конфигурация>.ini`.
-  - Управление: левая кнопка мыши вращает, правая или средняя двигает, колесо приближает, двойной клик центрирует камеру на точке под курсором, F показывает модель целиком.
-  - Можно включить каркасный режим, отключить текстуры и сохранить скриншот.
-  - Панель «Meshes» позволяет скрывать отдельные части модели. Размытые диски, low-poly кокпит и модели повреждений скрыты по умолчанию.
-  - Просмотрщик работает и отдельно: `py -3.14 kn5_viewer.py путь\к\файлу.kn5`.
-  - Зашифрованные KN5 (так защищены некоторые платные моды) открыть нельзя: программа покажет ошибку.
+## Features
 
-## Обход ошибок acmm
+- **Content browser** with sections for cars, tracks, weather, Python apps, Lua apps and PP filters. Skins are listed under their car and layouts under their track.
+- **Filters** for Mods, Kunos and DLC content, plus search by name. Only mods are shown by default, including mod skins on stock cars.
+- **Details panel** with the preview image, data from `ui_car.json` / `ui_track.json` (brand, class, power, track length and more), the description, path and size.
+- **Sizes** are calculated in the background, so the interface never freezes.
+- **Install** from .zip, .7z or .rar archives or from unpacked folders, or drag and drop them onto the window. Before installing, you see everything that was found, can untick items, and mods that are already installed are marked.
+- **Remove** with confirmation, plus an extra warning when Kunos or DLC content is selected.
+- **Extensions**: status, version and removal of CSP, Pure and Sol. CSP can be downloaded and installed in any version directly from the app.
+- Double-click an item, or use "Show in folder", to open its folder.
 
-На момент написания (коммит 5aecb1f) в библиотеке были ошибки, которые GUI обходит сам:
+### KN5 3D viewer
 
-1. Kunos и DLC перепутаны местами в `origin` (у функций `_origin_from_*` неверный порядок аргументов). GUI проверяет это при запуске и исправляет отображение. Если ошибку исправят в самой библиотеке, GUI продолжит работать правильно.
-2. `PPFilterAsset.fetch` вызывает поиск Lua-приложений. GUI использует `core.fetch_ppfilters` напрямую.
+- Open it with the "Open 3D model" button in the details panel, "3D view" in the toolbar or the context menu (Ctrl+3). It works for cars, skins, tracks and track layouts. Any `.kn5` file can be opened with "Open KN5…" or dropped onto the window.
+- Cars come with a skin selector: textures from the skin folder replace the model's textures, as in the game. You can also switch between the main model and LOD files.
+- Textures missing from LOD files are taken from the other `.kn5` files in the car's folder.
+- Tracks load every model listed in `models_<layout>.ini`.
+- Controls: left drag rotates, right or middle drag pans, the wheel zooms, a double-click centres the camera on the point under the cursor, and F frames the whole model.
+- Wireframe mode, a textures toggle and screenshots are available.
+- The "Meshes" panel shows or hides individual parts of the model. Blurred rims, the low-poly cockpit and steering wheel, and damage meshes are hidden by default.
+- The viewer also runs on its own: `py -3.14 kn5_viewer.py path\to\model.kn5`, or pass a car or track folder instead of a file.
+- Encrypted KN5 files (used by some paid mods) cannot be opened; the viewer shows an error instead.
 
-## Лицензия
+## Workarounds for acmm bugs
 
-GPL-2.0, как у [acmm](https://github.com/philippkosarev/acmm).
+At the time of writing (acmm commit 5aecb1f), the library has two bugs that the GUI works around:
+
+1. Kunos and DLC are swapped in `origin`, because the `_origin_from_*` helpers receive their arguments in the wrong order. The GUI detects this at startup and corrects what it shows, and keeps working once the bug is fixed upstream.
+2. `PPFilterAsset.fetch` calls the Lua app fetcher. The GUI uses `core.fetch_ppfilters` directly.
+
+## Credits
+
+The KN5 reader follows the format as implemented in [kn5-converter](https://github.com/RaduMC/kn5-converter) and [blender-assetto-corsa-tools](https://github.com/moppius/blender-assetto-corsa-tools).
+
+## License
+
+GPL-2.0, the same as [acmm](https://github.com/philippkosarev/acmm).
