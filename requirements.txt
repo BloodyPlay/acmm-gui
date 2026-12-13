@@ -1,0 +1,5 @@
+acmm @ https://github.com/philippkosarev/acmm/archive/refs/heads/main.zip
+PySide6
+numpy
+Pillow
+PyOpenGL
