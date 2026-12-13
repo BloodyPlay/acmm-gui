@@ -2,6 +2,8 @@
 
 A graphical front-end for [acmm](https://github.com/philippkosarev/acmm), the cross-platform Assetto Corsa mod manager, with a built-in 3D viewer for `.kn5` models.
 
+> **This is the GUI version.** The original command-line (terminal) version of acmm, and the library this app is built on, were made by **Philipp Kosarev** ([@sihawido](https://github.com/sihawido) / [@philippkosarev](https://github.com/philippkosarev)). All credit for the mod manager itself goes to him — this project only adds a graphical interface on top of his work.
+
 ![Main window](docs/main-window.png)
 
 ![KN5 viewer](docs/kn5-viewer.png)
@@ -58,7 +60,8 @@ At the time of writing (acmm commit 5aecb1f), the library has two bugs that the 
 
 ## Credits
 
-The KN5 reader follows the format as implemented in [kn5-converter](https://github.com/RaduMC/kn5-converter) and [blender-assetto-corsa-tools](https://github.com/moppius/blender-assetto-corsa-tools).
+- [acmm](https://github.com/philippkosarev/acmm) — the original terminal mod manager and library by Philipp Kosarev ([@sihawido](https://github.com/sihawido)). Everything this GUI does with mods goes through his code.
+- The KN5 reader follows the format as implemented in [kn5-converter](https://github.com/RaduMC/kn5-converter) and [blender-assetto-corsa-tools](https://github.com/moppius/blender-assetto-corsa-tools).
 
 ## License
 
